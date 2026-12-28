@@ -23,7 +23,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.StringReader;
-import java.net.URLDecoder;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -570,7 +569,7 @@ public class RewriteValve extends ValveBase {
                     // Decoded and normalized URI
                     // Rewriting may have denormalized the URL and added encoded characters
                     // Decode then normalize
-                    String urlStringDecoded = URLDecoder.decode(urlStringRewriteEncoded, uriCharset.name());
+                    String urlStringDecoded = UDecoder.URLDecode(urlStringRewriteEncoded, uriCharset);
                     urlStringDecoded = RequestUtil.normalize(urlStringDecoded);
                     if (urlStringDecoded == null) {
                         // Assume bad input caused the re-write to try and escape root
